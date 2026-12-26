@@ -1,0 +1,371 @@
+/* Base Reset & Global Styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-page: #f5f7fb;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8fafc;
+  --border-color: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+
+  --accent-primary: #2563eb;
+  --accent-primary-hover: #1d4ed8;
+  --accent-focus: rgba(37, 99, 235, 0.16);
+
+  --color-balance: #1e40af;
+  --color-income: #059669;
+  --color-income-bg: #ecfdf5;
+  --color-expense: #dc2626;
+  --color-expense-bg: #fef2f2;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.04);
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+  padding: 2.5rem 1.25rem 3.5rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+header {
+  max-width: 980px;
+  margin: 0 auto 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+/* Main Dashboard Layout */
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+#dashboard {
+  grid-column: 1 / -1;
+}
+
+/* Summary Cards */
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), 0 12px 28px rgba(15, 23, 42, 0.05);
+}
+
+.card h2 {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-bottom: 0.625rem;
+}
+
+.card p {
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.balance-card::before {
+  background-color: var(--color-balance);
+}
+
+#total-balance {
+  color: var(--color-balance);
+}
+
+.income-card::before {
+  background-color: var(--color-income);
+}
+
+#total-income {
+  color: var(--color-income);
+}
+
+.expense-card::before {
+  background-color: var(--color-expense);
+}
+
+#total-expenses {
+  color: var(--color-expense);
+}
+
+/* Content Sections (Add Transaction & Transaction History) */
+#add-transaction,
+#transaction-history {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+#add-transaction h2,
+#transaction-history h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  padding-bottom: 0.875rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Add Transaction Form */
+#transaction-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-control label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+#transaction-form input,
+#transaction-form select {
+  width: 100%;
+  padding: 0.6875rem 0.875rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#transaction-form input::placeholder {
+  color: var(--text-muted);
+}
+
+#transaction-form input:hover,
+#transaction-form select:hover {
+  border-color: #cbd5e1;
+}
+
+#transaction-form input:focus,
+#transaction-form select:focus {
+  background-color: var(--bg-surface);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-focus);
+}
+
+#transaction-form button[type="submit"] {
+  margin-top: 0.375rem;
+  width: 100%;
+  padding: 0.75rem 1.25rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--accent-primary);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+#transaction-form button[type="submit"]:hover {
+  background-color: var(--accent-primary-hover);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
+}
+
+#transaction-form button[type="submit"]:active {
+  transform: translateY(1px);
+}
+
+#transaction-form button[type="submit"]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-focus);
+}
+
+/* Transaction History */
+#transaction-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+#transaction-list:empty::after {
+  content: "No transactions yet. Add an income or expense to see your history here.";
+  display: block;
+  text-align: center;
+  padding: 2.5rem 1rem;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  background-color: var(--bg-subtle);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+#transaction-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem 1rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: 0.9375rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+#transaction-list li:hover {
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+#transaction-list li.income {
+  border-left-color: var(--color-income);
+}
+
+#transaction-list li.expense {
+  border-left-color: var(--color-expense);
+}
+
+#transaction-list li span:last-of-type {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+#transaction-list li.income span:last-of-type {
+  color: var(--color-income);
+}
+
+#transaction-list li.expense span:last-of-type {
+  color: var(--color-expense);
+}
+
+#transaction-list li button {
+  padding: 0.35rem 0.625rem;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+#transaction-list li button:hover {
+  color: var(--color-expense);
+  background-color: var(--color-expense-bg);
+  border-color: #fecaca;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 840px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .card {
+    padding: 1.25rem;
+  }
+
+  .card p {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 1.5rem 1rem 2.5rem;
+  }
+
+  header {
+    margin-bottom: 1.5rem;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  .summary-cards {
+    grid-template-columns: 1fr;
+  }
+
+  #add-transaction,
+  #transaction-history {
+    padding: 1.25rem;
+  }
+
+  #transaction-list li {
+    padding: 0.75rem 0.875rem;
+  }
+}
